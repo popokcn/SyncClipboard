@@ -91,6 +91,15 @@ public sealed partial class HistoryWindow : Window, IWindow
             _viewModel.HandleImageDoubleClick(record);
         };
 
+        _imageClickEvents[1] += () =>
+        {
+            if (_ListView.SelectedValue is not HistoryRecordVM record)
+            {
+                return;
+            }
+            _ = _viewModel.CopyToClipboard(record, true, CancellationToken.None);
+        };
+
         _historyItemEvents[2] += () =>
         {
             if (_ListView.SelectedValue is not HistoryRecordVM record)
@@ -98,6 +107,15 @@ public sealed partial class HistoryWindow : Window, IWindow
                 return;
             }
             _viewModel.HandleItemDoubleClick(record);
+        };
+
+        _historyItemEvents[1] += () =>
+        {
+            if (_ListView.SelectedValue is not HistoryRecordVM record)
+            {
+                return;
+            }
+            _ = _viewModel.CopyToClipboard(record, true, CancellationToken.None);
         };
 
         // 初始化 SelectorBar 选项
@@ -462,7 +480,12 @@ public sealed partial class HistoryWindow : Window, IWindow
             var properties = e.GetCurrentPoint(sender as UIElement).Properties;
             if (properties?.IsMiddleButtonPressed == true)
             {
-                _ = _viewModel.CopyToClipboard(clickedItem, true, CancellationToken.None);
+                _historyItemEvents.Reset();
+                return;
+            }
+
+            if (properties?.IsLeftButtonPressed != true)
+            {
                 return;
             }
         }

@@ -482,10 +482,10 @@ Alt+Enter: Copy only
 Esc: Close panel</value>
   </data>
   <data name="HistoryWindowMouseList" xml:space="preserve">
-    <value>Single click: Select item
+    <value>Single click: Copy and paste
 Double click item: Copy to clipboard
 Double click image: View full image
-Middle click: Copy and paste</value>
+Middle click: Select item</value>
   </data>
   <data name="ClearLocalHistory" xml:space="preserve">
     <value>Clear All Local History</value>

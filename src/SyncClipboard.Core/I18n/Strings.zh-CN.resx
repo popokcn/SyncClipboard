@@ -482,10 +482,10 @@ Alt+Enter：仅复制
 Esc：关闭面板</value>
   </data>
   <data name="HistoryWindowMouseList" xml:space="preserve">
-    <value>单击：选择项目
+    <value>单击：复制并粘贴
 双击项目：复制到剪贴板
 双击图片：查看完整图片
-单击中键：复制并粘贴</value>
+单击中键：选择项目</value>
   </data>
   <data name="ClearLocalHistory" xml:space="preserve">
     <value>清空本地历史记录</value>
